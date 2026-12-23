@@ -1,0 +1,24 @@
+
+.sacrament-detail-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+.sacrament-detail-grid>.sacrament-detail{grid-column:span 2;min-width:0;overflow:hidden}
+.sacrament-detail-grid>.sacrament-detail:nth-child(n+4){grid-column:span 3}
+.sacrament-photo-image{display:block;width:100%;height:225px;object-fit:cover;object-position:center}
+.sacrament-detail-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;height:calc(100% - 225px)}
+.sacrament-detail-body .sacrament-contact{margin-top:auto}
+.sacrament-info{background:#eef5eb;border-radius:8px;padding:12px 14px;width:100%;font-size:.92em}
+.sacrament-info p{margin:4px 0}
+.ocia-panel{margin:48px 0;background:#f8f6f0;border:1px solid #e5e0d5;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.ocia-panel h3{font-family:Georgia,serif;font-size:clamp(24px,2.6vw,36px);line-height:1.25;margin:12px 0}
+.ocia-panel p{line-height:1.65}
+.ocia-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.ocia-facts>div,.ocia-step{background:white;border:1px solid #e4dfd5;border-radius:13px;padding:16px}
+.ocia-facts h4,.ocia-step h4{margin:0 0 6px;font-family:Georgia,serif}
+.ocia-facts p,.ocia-step p{margin:3px 0;font-size:.9em}
+.ocia-facts a{display:block;color:#194a2a;overflow-wrap:anywhere}
+.ocia-steps{display:grid;gap:10px;align-content:start}
+.ocia-step{display:flex;gap:14px;align-items:flex-start}
+.ocia-number{display:grid;place-items:center;background:#194a2a;color:white;border-radius:50%;width:34px;height:34px;flex:0 0 34px;font-weight:bold}
+.sacrament-help{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#f8f6f0;border:1px solid #e5e0d5;border-radius:14px;padding:25px;margin:32px 0}
+.sacrament-help h3{font-family:Georgia,serif;margin:0 0 7px}.sacrament-help p{margin:0}
+@media(max-width:850px){.sacrament-detail-grid>.sacrament-detail,.sacrament-detail-grid>.sacrament-detail:nth-child(n+4){grid-column:span 3}.ocia-panel{grid-template-columns:1fr}}
+@media(max-width:570px){.sacrament-detail-grid>.sacrament-detail,.sacrament-detail-grid>.sacrament-detail:nth-child(n+4){grid-column:span 6}.sacrament-photo-image{height:210px}.sacrament-detail-body{height:auto;min-height:175px}.ocia-panel{padding:18px;gap:20px}.ocia-facts{grid-template-columns:1fr}.sacrament-help{flex-direction:column;align-items:flex-start}}

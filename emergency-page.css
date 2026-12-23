@@ -1,0 +1,31 @@
+
+/* Emergency / Anointing page */
+#emergency .emergency-design{color:#183c28;font-size:clamp(14px,1.12vw,17px);line-height:1.7}
+#emergency .emergency-design h3{font-family:Georgia,serif;font-size:clamp(23px,2.5vw,34px);font-weight:500;line-height:1.25;margin:8px 0 16px}
+#emergency .emergency-design h4{font-family:Georgia,serif;font-size:clamp(17px,1.5vw,21px);margin:0 0 8px}
+#emergency .em-kicker{font-size:12px;font-weight:750;letter-spacing:.1em;color:#315c3b;margin:0}
+#emergency .emergency-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,65px);margin:30px 0 40px}
+#emergency .emergency-intro p{margin:12px 0}
+#emergency .em-definition{padding:14px 18px;background:#f6f4ef;border-radius:8px;margin:12px 0}
+#emergency .em-urgent{background:#193e2b;color:white;padding:clamp(22px,4vw,48px);border-radius:14px;text-align:center;margin:35px 0}
+#emergency .em-urgent .em-kicker{color:#f7cf73}
+#emergency .em-urgent-inner{background:white;color:#23432f;text-align:left;border-radius:13px;padding:clamp(18px,3vw,30px);max-width:1000px;margin:auto}
+#emergency .em-urgent-inner h4{color:#c41836}
+#emergency .em-priest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#emergency .em-priest{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#c61939;color:#fff;border-radius:6px;padding:16px 10px;text-decoration:none;font-weight:700;line-height:1.5;min-height:116px;overflow-wrap:anywhere}
+#emergency .em-priest strong{font-size:clamp(15px,1.45vw,20px)}
+#emergency .em-priest:hover{background:#a90e2a}
+#emergency .em-warning{background:#fff0ed;border-radius:6px;padding:15px;color:#a72e24}
+#emergency .em-verification{font-size:12px;color:#59655e;margin:10px 0 0}
+#emergency .em-hospital,#emergency .em-routine{text-align:center;padding:30px 0}
+#emergency .em-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+#emergency .em-step{background:#f6f4ef;border:1px solid #e5e0d6;border-radius:13px;padding:25px 16px}
+#emergency .em-step b{display:grid;place-items:center;background:#19482c;color:white;border-radius:50%;width:36px;height:36px;margin:0 auto 12px}
+#emergency .em-step p{margin:0}
+#emergency .em-routine{background:#f7f5f0;border-radius:14px;padding:32px clamp(15px,3vw,40px);margin:15px 0 35px}
+#emergency .em-office{background:#fff;border:1px solid #e1ded5;border-radius:12px;padding:20px;margin:20px 0;display:flex;flex-direction:column;align-items:center}
+#emergency .em-office a{color:#164d31}
+#emergency .em-office p{margin:3px 0}
+#emergency .em-office-link{display:inline-block;background:#18472b;color:#fff;text-decoration:none;border-radius:5px;padding:11px 18px;font-weight:700}
+#emergency .em-footnote{font-size:12px;color:#69756c;margin:18px 0 0}
+@media(max-width:760px){#emergency .emergency-intro{grid-template-columns:1fr}#emergency .em-priest-grid,#emergency .em-step-grid{grid-template-columns:1fr}#emergency .em-priest{min-height:70px}#emergency .em-urgent{padding:16px 10px}#emergency .em-urgent-inner{padding:18px 13px}}

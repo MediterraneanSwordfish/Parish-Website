@@ -1,0 +1,38 @@
+/* Compact professional header controls; navigation dropdowns are untouched */
+.native-preference-controls{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}
+.header-preferences{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.language-switch,.font-switch{display:inline-flex;align-items:center;gap:2px;border:1px solid #cbd8ce;border-radius:12px;background:#fff;padding:4px}
+.language-switch button,.font-switch button{appearance:none;border:0;border-radius:8px;background:transparent;color:#254a39;font-size:14px;font-weight:700;min-width:42px;min-height:37px;cursor:pointer;line-height:1}
+.language-switch button[aria-pressed="true"]{background:var(--deep,#17462f);color:#fff}
+.font-switch button:hover,.language-switch button:hover{background:var(--soft,#eaf3ec);color:var(--deep,#17462f)}
+.language-switch button[aria-pressed="true"]:hover{background:var(--deep,#17462f);color:white}
+.season .wrap.season-compact{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:49px;padding-top:5px;padding-bottom:5px}
+.season-summary{display:flex;align-items:center;gap:10px}
+.season-symbol{font-size:18px;color:var(--deep)}
+.season-settings{position:relative;z-index:15}
+.season-settings>summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;border:1px solid color-mix(in srgb,var(--deep) 25%,transparent);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:650;color:var(--deep);background:rgba(255,255,255,.65)}
+.season-settings>summary::-webkit-details-marker{display:none}
+.season-settings>summary:hover{background:#fff}
+.season-options{position:absolute;right:0;top:calc(100% + 7px);width:240px;max-width:calc(100vw - 28px);padding:14px;background:#fff;border:1px solid #dce2da;box-shadow:0 12px 30px rgba(0,0,0,.14);border-radius:12px}
+.season-options label{display:grid;gap:9px;font-size:13px;color:#244634}
+.season-options select{width:100%;padding:9px;border:1px solid #c8d5cb;border-radius:8px;background:#fff;color:#244634}
+@media(max-width:760px){.header-preferences{gap:6px}.language-switch button,.font-switch button{min-width:36px;min-height:34px}.season .wrap.season-compact{flex-wrap:wrap}.season-settings>summary{padding:7px 9px}}
+
+/* Clear, labeled language choices for older parishioners */
+.language-switch{gap:4px;padding:4px;border-radius:12px}
+.language-switch button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:128px;padding:8px 12px;white-space:nowrap;font-size:15px;line-height:1.25}
+.language-switch .language-flag{width:28px;height:19px;object-fit:cover;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex-shrink:0}
+.language-switch button:focus-visible{outline:3px solid #c18d28;outline-offset:3px}
+@media(max-width:480px){.language-switch button{min-width:112px;padding:8px;font-size:14px}.language-switch .language-flag{width:25px;height:17px}}
+
+/* Accessible text-size controls */
+.font-switch button{cursor:pointer;min-width:48px;min-height:48px;touch-action:manipulation}
+.font-switch button:focus-visible{outline:3px solid #d69b31;outline-offset:3px}
+.font-switch button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Explicit size controls for older parishioners */
+.font-switch{gap:4px}
+.font-switch button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;min-height:48px;min-width:100px;white-space:nowrap}
+.font-size-symbol{font-size:18px;font-weight:800;line-height:1}
+.font-size-label{font-size:14px;font-weight:650;line-height:1.2}
+@media(max-width:550px){.font-switch button{min-width:92px;padding:8px 9px;gap:5px}.font-size-label{font-size:13px}}

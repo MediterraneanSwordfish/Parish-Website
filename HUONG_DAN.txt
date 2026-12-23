@@ -1,0 +1,8 @@
+WEBSITE GIÁO XỨ — HƯỚNG DẪN
+
+1. Giải nén và mở index.html để xem. Giữ nguyên các file trong cùng thư mục.
+2. Ảnh nhà thờ: church-background.png; logo: parish-crest-transparent.png; ảnh Cha: priest-portrait.png.
+3. Ảnh của hai Cha còn lại chưa được cung cấp. Website hiển thị chữ viết tắt thay vì ảnh sai.
+4. Để cập nhật lời ngỏ cho TẤT CẢ người xem: mở editor.html, sửa và chọn “Xuất bản sao JSON”. Đổi tên file thành featured-message.json và upload cùng website. Việc chỉ bấm “Lưu trên trình duyệt này” KHÔNG xuất bản lên website.
+5. Kiểm tra các trang qua menu và các nút Nghe/Dừng. Chức năng giọng nói cần trình duyệt hỗ trợ speechSynthesis và có giọng tiếng Việt.
+6. Nếu chạy trực tiếp file://, trình duyệt có thể chặn tải featured-message.json; dùng hosting hoặc local server để kiểm tra bản xuất bản.

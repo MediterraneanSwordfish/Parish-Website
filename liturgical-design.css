@@ -1,0 +1,83 @@
+/* Unified seasonal identity for every parish page */
+:root{--season-ink:#19412f;--season-line:#d5e4d9;--season-panel:#f2f7f2;--season-paper:#fffefa;--season-accent:#b08a45;--season-quote:#194a32;--season-label:#e7f1e8;--season-label-ink:#17462f;--site-font:"Segoe UI","Noto Sans",Arial,sans-serif}
+:root[data-season="advent"]{--season-ink:#482c60;--season-line:#e5dced;--season-panel:#f8f3fb;--season-accent:#a887c6;--season-quote:#4b2c66;--season-label:#eee5f6;--season-label-ink:#4b2c66}
+:root[data-season="lent"]{--season-ink:#4c315d;--season-line:#e2d8e9;--season-panel:#f7f3f9;--season-accent:#9872b0;--season-quote:#4c315d;--season-label:#eee5f3;--season-label-ink:#4c315d}
+:root[data-season="christmas"],:root[data-season="easter"]{--season-ink:#57431f;--season-line:#e8ddc6;--season-panel:#fcf7eb;--season-accent:#b38a37;--season-quote:#655022;--season-label:#f7edcf;--season-label-ink:#654b18}
+:root[data-season="red"]{--season-ink:#642b30;--season-line:#ead8d8;--season-panel:#fcf3f2;--season-accent:#b55a53;--season-quote:#702b31;--season-label:#f7e4e4;--season-label-ink:#702b31}
+:root[data-season="rose"]{--season-ink:#713a55;--season-line:#eddce5;--season-panel:#fcf3f7;--season-accent:#c37e9b;--season-quote:#783a57;--season-label:#f8e6ef;--season-label-ink:#713a55}
+html,body,body :is(h1,h2,h3,h4,h5,h6,p,li,a,button,input,select,textarea,summary,small,strong,span,label,figcaption,blockquote){font-family:var(--site-font)!important}
+body{background:var(--bg)!important;color:#26342d}
+.brandtext strong{white-space:normal;color:var(--season-ink)}
+.navwrap{background:var(--deep)!important;border-bottom-color:var(--season-accent)!important}
+.navwrap .navgroup>summary{color:white!important}
+.navwrap .navgroup>summary:hover,.navwrap .navgroup[open]>summary{background:var(--primary)!important}
+.navwrap .navgroup>.submenu{border-top-color:var(--season-accent)!important}
+.navwrap .submenu a{color:var(--season-ink)!important}
+.navwrap .submenu a:hover,.navwrap .submenu a:focus-visible{background:var(--soft)!important}
+.season{background:var(--soft)!important;color:var(--deep)!important}
+.season strong,.season label,.season label span{color:var(--deep)!important}
+:is(.tile,.panel,.featured-card,.tradition-card){background:var(--season-paper)!important;border-color:var(--season-line)!important}
+.tile{border-top-color:var(--season-accent)!important}
+.tileart,.tradition-label{background:var(--season-label)!important;color:var(--season-label-ink)!important}
+:is(.tilelabel,.tilelabel b,.homeblocks h2,.pagehead h2,.featured-copy h2,.about-kicker,.pastor-era,.pastor-item time,.tradition-card h3,.heritage-pillars h3,.eucharist-pillars h3,.catholic-traditions h2,.eucharist-identity h2,.parish-heritage h2,.pastor-chronology h2,.about-completed-projects h2){color:var(--season-ink)!important}
+.homeblocks h2:after,.pagehead:after{background:var(--season-accent)!important}
+.featured-card{border-top-color:var(--season-accent)!important}
+.pagehead,.pastor-item{border-bottom-color:var(--season-line)!important}
+:is(.about-completed-projects,.parish-heritage,.catholic-traditions){background:var(--season-panel)!important;border-color:var(--season-line)!important;color:#26342d!important}
+:is(.pastor-chronology,.eucharist-identity){background:var(--season-paper)!important;border-color:var(--season-line)!important;color:#26342d!important}
+.heritage-pillars>div,.eucharist-pillars>div{border-left-color:var(--season-accent)!important}
+.heritage-pillars>div{background:var(--season-paper)!important}
+.heritage-sisters img{border-color:var(--season-accent)!important}
+.eucharist-quote{background:var(--season-quote)!important;color:white!important}
+.eucharist-quote p{color:white!important}
+.eucharist-quote cite{color:#fff0c5!important}
+.footer{border-top-color:var(--season-accent)!important}
+.hero h1,#homepage-content .hero h1{color:white!important;letter-spacing:0!important;word-spacing:0!important}
+.hero .eyebrow{color:#f7e9cd!important}
+.hero{background-image:linear-gradient(90deg,rgba(10,20,16,.79),rgba(10,20,16,.50) 54%,rgba(10,20,16,.20)),url("church-background.png")!important}
+:focus-visible{outline:3px solid var(--season-accent);outline-offset:3px}
+@media(max-width:700px){.brandtext strong{line-height:1.35}}
+
+/* Parish Council: consistent with all liturgical seasons */
+.council-overview{padding:clamp(1.5rem,3vw,3rem);text-align:center;background:var(--season-paper);border:1px solid var(--season-line);border-radius:14px;margin:1rem 0 1.5rem}
+.council-overview h2{font-size:1rem;letter-spacing:.09em;color:var(--season-ink);margin:0 0 1rem}
+.council-overview p{max-width:850px;margin:auto;line-height:1.9}
+.council-letter{padding:clamp(1.4rem,3vw,2.7rem);background:var(--season-paper);border:1px solid var(--season-line);border-top:3px solid var(--season-accent);border-radius:14px;margin:1.5rem 0 2.5rem}
+.council-letter header{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
+.council-monogram{display:grid;place-items:center;flex:0 0 60px;height:60px;border-radius:50%;background:var(--season-label);color:var(--season-label-ink);font-weight:700}
+.council-kicker{font-size:.79rem;font-weight:700;letter-spacing:.08em;color:var(--season-ink);margin:0 0 .3rem!important}
+.council-letter h2{font-size:clamp(1.2rem,2vw,1.55rem);color:var(--season-ink);margin:0}
+.council-letter p{line-height:1.9;margin:0 0 1.15rem}
+.council-letter .council-emphasis{font-weight:700}
+.council-letter .council-signature{margin-bottom:.25rem;color:var(--season-ink)}
+@media(max-width:520px){.council-letter header{align-items:flex-start}.council-monogram{flex-basis:48px;height:48px}}
+
+/* Parish Council mission: all seasons inherit site tokens. */
+.council-mission{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(1.2rem,3vw,3rem);align-items:start;margin:2.5rem 0;padding:clamp(1rem,2.5vw,2rem);background:var(--season-paper,#fffefa);border:1px solid var(--season-line,#d5e4d9);border-radius:14px}
+.council-mission-kicker{font-size:.84rem;font-weight:750;letter-spacing:.09em;color:var(--season-ink,#19412f);margin:0 0 .7rem}
+.council-mission h2{font-size:clamp(1.55rem,2.6vw,2.3rem);line-height:1.25;color:var(--season-ink,#19412f);margin:0 0 1rem}
+.council-mission-intro>p:last-child{line-height:1.8;margin:0}
+.council-mission-list{list-style:none;padding:0;margin:0;display:grid;gap:1rem;counter-reset:none}
+.council-mission-list li{display:flex;align-items:flex-start;gap:1rem;background:var(--season-panel,#f2f7f2);border:1px solid var(--season-line,#d5e4d9);border-radius:16px;padding:1.25rem 1.4rem}
+.council-mission-number{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--deep,#19412f);color:#fff;font-weight:700;font-size:1rem}
+.council-mission-list h3{color:var(--season-ink,#19412f);font-size:1.12rem;line-height:1.4;margin:0 0 .3rem}
+.council-mission-list p{margin:0;line-height:1.7}
+@media(max-width:850px){.council-mission{grid-template-columns:1fr}.council-mission-list li{padding:1rem}}
+
+/* Shared footer on all hash-routed pages */
+.parish-footer{background:var(--deep)!important;color:#fff!important;padding:0!important;border-top:3px solid var(--season-accent,#b08a45)!important;font-size:14px}
+.parish-footer a{color:#fff!important;text-decoration:none}.parish-footer a:hover{text-decoration:underline}
+.parish-footer-main{display:grid;grid-template-columns:1.5fr 1fr 1.35fr .85fr;gap:clamp(1rem,2.5vw,2.5rem);padding:32px 0!important}
+.parish-footer-main>div{min-width:0}.parish-footer-main h2{color:#f3d46f!important;font-size:.9rem!important;letter-spacing:.05em;margin:0 0 12px!important}
+.parish-footer-brand .footer-brand-link{display:flex;align-items:center;gap:10px}.footer-brand-link img{object-fit:contain;flex:none}.footer-brand-link strong{font-size:1.02rem;line-height:1.45;color:white}
+.parish-footer-brand p,.parish-footer-contact p{margin:8px 0 0;line-height:1.55;color:white}
+.parish-footer-contact a,.parish-footer-links a{display:block;margin:6px 0;line-height:1.5}
+.parish-footer-actions{display:flex;flex-direction:column;align-items:center;gap:12px}.footer-social{display:flex;gap:10px}
+.footer-social-placeholder{display:grid;place-items:center;width:46px;height:46px;border-radius:7px;background:#1462c7;font-size:28px;font-weight:bold;color:white;opacity:.65}
+.footer-social-placeholder.youtube{background:#cb1010;font-size:20px}.footer-donate{display:block;background:#e8bb3c!important;color:#183e2b!important;padding:11px 26px;border-radius:7px;font-weight:800;text-align:center}
+.parish-footer-actions small{font-size:.78rem;line-height:1.45;text-align:center;color:#e6e7df}
+.parish-footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding:20px 0!important;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.parish-footer-bottom p{margin:0;font-size:.82rem;color:white}.footer-diocese{font-family:Georgia,serif!important;font-size:1.05rem;color:white}.parish-footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}.parish-footer-bottom nav a{font-size:.78rem;text-decoration:underline}
+.footer-prototype-note{margin:0;padding:0 16px 16px;text-align:center;font-size:.72rem;color:#e3e9e3}
+@media(max-width:1020px){.parish-footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.parish-footer-actions{align-items:start}.parish-footer-actions small{text-align:left}}
+@media(max-width:580px){.parish-footer-main{grid-template-columns:1fr}.parish-footer-bottom{align-items:flex-start;flex-direction:column}}

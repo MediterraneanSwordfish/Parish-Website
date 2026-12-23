@@ -1,0 +1,1 @@
+Bản thiết kế trang trọng: màu xanh phụng vụ, điểm nhấn vàng đồng nhẹ, font Segoe UI/Arial đồng bộ, ảnh gốc và Voice được giữ nguyên. Chỉnh giao diện tại solemn.css. Để sử dụng, triển khai toàn bộ thư mục. Chưa kiểm thử trình duyệt thực tế.

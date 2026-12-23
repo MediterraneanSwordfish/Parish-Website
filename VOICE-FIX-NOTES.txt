@@ -1,0 +1,1 @@
+Sửa màu chữ khi tô sáng: chữ trên ảnh Hero luôn trắng, không chuyển đen. Tô sáng vàng trong suốt. Khi Azure không khả dụng và thiết bị không có giọng vi-VN, hiển thị thông báo thay vì đọc tiếng Việt bằng giọng tiếng Anh. Cần AZURE_SPEECH_KEY và AZURE_SPEECH_REGION trên Netlify để sử dụng Neural TTS.

@@ -1,0 +1,159 @@
+/* Parish solemn design layer — consistent Vietnamese typography and restrained details. */
+:root{--parish-ink:#1b3029;--parish-line:#dce4de;--parish-gold:#b08a45;--parish-paper:#fffefa;--parish-font: "Segoe UI", Arial, "Noto Sans", sans-serif}
+html{font-family:var(--parish-font);-webkit-text-size-adjust:100%}
+body{font-family:var(--parish-font)!important;color:var(--parish-ink);background:#f8faf8;line-height:1.7}
+body button,body select,body input,body textarea,body summary{font-family:inherit}
+.top{background:var(--deep);border-bottom:1px solid #ffffff25;letter-spacing:.015em}
+.brand{padding-block:24px;align-items:center}
+.brandtext strong{font-family:var(--parish-font)!important;font-size:clamp(19px,2.15vw,29px);font-weight:750;letter-spacing:0;line-height:1.35}
+.brandtext small{color:#526258;letter-spacing:.01em}
+.seal{background:#fff;border:1px solid #e6ebe7;border-radius:12px;box-shadow:0 5px 22px #11291b0b}
+.seal img{object-fit:contain;padding:5px;box-sizing:border-box}
+.navwrap{border-top:1px solid #ffffff22;border-bottom:3px solid var(--parish-gold);box-shadow:none}
+.navwrap .navgroup>summary{font-family:inherit!important;letter-spacing:0;font-weight:650;transition:background-color .16s}
+.navwrap .navgroup>.submenu{border:1px solid var(--parish-line);border-top:2px solid var(--parish-gold);border-radius:0 0 9px 9px;box-shadow:0 15px 35px #0e2a1d26}
+.navwrap .submenu a{font-family:inherit;color:var(--deep);font-size:15px;line-height:1.5}
+.hero{background-image:linear-gradient(90deg,rgba(9,23,17,.78),rgba(9,23,17,.48) 54%,rgba(9,23,17,.18)),url('church-background.png')!important}
+.hero h1,#homepage-content .hero h1{font-family:var(--parish-font)!important;font-weight:760;letter-spacing:0!important;word-spacing:0!important;font-kerning:none;line-height:1.24;text-shadow:0 2px 12px #07130a8a}
+.hero .eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:#f5e6c9}
+.hero p{line-height:1.8}
+.hero-button{border-radius:7px;font-weight:650;box-shadow:none}
+.quick{gap:18px}
+.tile{background:#fff;border:1px solid var(--parish-line);border-top:3px solid var(--parish-gold);border-radius:11px;box-shadow:0 8px 26px #152b1d0c;transition:box-shadow .16s,border-color .16s}
+.tile:hover,.tile:focus-visible{transform:none;box-shadow:0 10px 28px #152b1d1c;border-color:var(--primary)}
+.tileart{background:var(--soft);color:var(--deep)}
+.tilelabel,.tilelabel b{font-family:inherit;font-weight:680}
+.homeblocks h2,.pagehead h2,.featured-copy h2,#about .about-history h2{font-family:var(--parish-font)!important;font-weight:740;letter-spacing:0;line-height:1.35}
+.homeblocks h2:after{content:'';display:block;width:55px;height:2px;background:var(--parish-gold);margin-top:13px}
+.panel,.clergy .panel,.featured-card,#about .about-history{background:#fff;border:1px solid var(--parish-line);border-radius:12px;box-shadow:0 7px 25px #13281a0b}
+.featured-card{border-top:3px solid var(--parish-gold)}
+.featured-kicker{letter-spacing:.075em}
+.featured-body,.bodycopy,#about .about-history{font-family:var(--parish-font);line-height:1.85}
+.clergy .portrait{box-shadow:0 5px 20px #10291b18;outline:1px solid var(--parish-line)}
+.pagehead{border-bottom:1px solid var(--parish-line);padding-bottom:20px}
+.pagehead:after{content:'';display:block;width:65px;height:3px;background:var(--parish-gold);margin-top:18px}
+#homepage-voice .listen-start,#homepage-voice .listen-stop{border-radius:8px;font-weight:650;box-shadow:0 4px 14px #0002}
+.footer{border-top:3px solid var(--parish-gold)}
+@media(max-width:700px){.brand{padding-block:17px}.hero h1,#homepage-content .hero h1{font-size:clamp(29px,7.5vw,42px);line-height:1.27}.quick{gap:12px}.tile{border-radius:9px}.featured-card{padding:20px}.brandtext strong{font-size:clamp(17px,4vw,22px)}}
+@media(prefers-reduced-motion:reduce){.tile,.navwrap .navgroup>summary{transition:none}}
+
+/* Slightly larger parish crest, balanced on desktop and mobile */
+.brand .seal{width:96px;height:96px;flex:0 0 96px}
+.brand .seal img{width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.brand .seal{width:74px;height:74px;flex-basis:74px}}
+
+/* Completed projects: readable, solemn presentation */
+.about-completed-projects { background:#f7f5f0; color:#243e35; }
+.about-completed-projects h2 { font-size:clamp(1rem,1.4vw,1.2rem); letter-spacing:.045em; line-height:1.5; }
+.about-completed-projects ul { padding-left:1.45em; margin:1.1rem 0 0; }
+.about-completed-projects li { line-height:1.85; margin-bottom:.7rem; }
+
+/* Parish pastors: restrained historical timeline */
+.pastor-chronology{margin:2.2rem 0;padding:clamp(1.2rem,3vw,2.5rem);background:#fffdf9;border:1px solid #e5ded1;border-radius:14px;color:#243d34}
+.pastor-chronology h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.35;margin:.5rem 0 1rem}
+.pastor-chronology .pastor-era{font-size:.88rem;letter-spacing:.055em;color:#305c47;margin:2rem 0 .65rem;font-weight:750}
+.pastor-list{padding:0;margin:0;list-style:none}
+.pastor-item{display:grid;grid-template-columns:125px minmax(0,1fr);gap:1.2rem;border-top:1px solid #d9d2c4;padding:1.1rem 0}
+.pastor-item time{font-weight:750;color:#2c6248;font-variant-numeric:tabular-nums}
+.pastor-item strong{display:block;line-height:1.5}
+.pastor-role{display:block;color:#6c5940;font-weight:600;margin:.2rem 0}
+.pastor-item p{margin:.35rem 0 0;line-height:1.75}
+.pastor-note{font-size:.9rem;font-style:italic;color:#6b6b63;margin-top:1.5rem}
+@media(max-width:620px){.pastor-item{grid-template-columns:1fr;gap:.3rem}.pastor-chronology{padding:1.1rem}}
+
+/* Faith heritage and historic parish imagery */
+.parish-heritage{margin:2.5rem 0;padding:clamp(1.1rem,3vw,2.5rem);background:#faf8f3;border:1px solid #e5dfd3;border-radius:14px;color:#263c33}
+.parish-heritage h2{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.35;margin:1.3rem 0}
+.parish-heritage p{line-height:1.85}
+.heritage-sisters{max-width:560px;margin:1.5rem auto;text-align:center}
+.heritage-sisters img{display:block;width:min(100%,520px);max-height:310px;object-fit:cover;border-radius:50% / 36%;border:3px solid #b9a36f;margin:auto}
+.parish-heritage figcaption{font-size:.88rem;color:#656d65;margin-top:.5rem;line-height:1.5}
+.heritage-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2.5rem}
+.heritage-pillars>div{border-left:3px solid #bca265;padding:.3rem 1rem;background:#fff}
+.heritage-pillars h3{font-size:1rem;margin:0 0 .5rem;color:#254d3a}
+.heritage-pillars p{margin:0;font-size:.95rem}
+.heritage-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.heritage-gallery figure{margin:0}
+.heritage-gallery img{width:100%;aspect-ratio:1.58;object-fit:cover;border-radius:7px;display:block}
+.heritage-source{font-size:.82rem;color:#677069;margin-top:1.4rem}
+@media(max-width:620px){.heritage-pillars,.heritage-gallery{grid-template-columns:1fr}.parish-heritage{padding:1rem}}
+
+/* Vietnamese Catholic heritage: solemn editorial layout */
+.catholic-traditions,.eucharist-identity{margin:2rem 0;padding:clamp(1.25rem,3vw,2.5rem);border-radius:12px;color:#203c2c}
+.catholic-traditions{background:#f7f5f0}.eucharist-identity{background:#fff;border:1px solid #eee8dd}
+.catholic-traditions h2,.eucharist-identity h2{font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.3;margin:.4rem 0 1.2rem}
+.traditions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tradition-card{background:#fff;border-radius:12px;padding:1.2rem;min-width:0}
+.tradition-card h3{font-size:1.1rem;line-height:1.4;margin:.65rem 0}.tradition-card p,.traditions-intro,.eucharist-identity>p{line-height:1.8}
+.tradition-label{display:inline-block;padding:.25rem .6rem;background:#e8efe6;border-radius:20px;font-size:.75rem;font-weight:750;letter-spacing:.04em;color:#2d583d}
+.traditions-intro{margin:1.5rem 0 0}.eucharist-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+.eucharist-pillars>div{padding:.4rem 1rem;border-left:2px solid #bd9b4e}.eucharist-pillars h3{font-size:1rem;margin:0 0 .4rem}.eucharist-pillars p{margin:0;line-height:1.65}
+.eucharist-quote{background:#1b482e;color:#fff;border-radius:12px;text-align:center;padding:1.6rem 1rem;margin:1.8rem 0 0}
+.eucharist-quote p{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:700;font-style:italic;margin:0 0 1rem}.eucharist-quote cite{font-size:.78rem;color:#e3c76b;letter-spacing:.08em;font-style:normal;font-weight:700}
+@media(max-width:680px){.traditions-grid,.eucharist-pillars{grid-template-columns:1fr}.catholic-traditions,.eucharist-identity{padding:1.1rem}}
+
+/* Council membership: solemn, season-aware and responsive */
+.council-members{padding:clamp(1.5rem,3vw,3rem);margin:2rem auto;background:var(--season-panel,#f7f5ef);border-radius:16px;text-align:center;color:var(--season-ink,#19412f)}
+.council-members-kicker{font-size:.85rem;font-weight:750;letter-spacing:.09em;color:var(--season-ink,#19412f)}
+.council-members h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:600;margin:.4rem 0 1.9rem;color:var(--season-ink,#19412f)}
+.council-members-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.5rem;align-items:start}
+.council-person{min-width:0;text-align:center}
+.council-president{grid-column:1/-1;margin:0 auto 1rem}
+.council-person img{width:118px;height:118px;border-radius:50%;object-fit:cover;display:block;margin:0 auto .65rem;border:2px solid var(--season-line,#e5dfd3);background:#eaeaea}
+.council-president img{width:132px;height:132px}
+.council-person h3{font-size:1rem;font-weight:700;line-height:1.5;margin:0;color:var(--season-ink,#19412f)}
+.council-role{font-size:.78rem;letter-spacing:.06em;font-weight:650;line-height:1.55;margin:.2rem 0 0;color:var(--season-ink,#19412f)}
+@media(max-width:650px){.council-members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem .8rem}.council-president{grid-column:1/-1}.council-person img{width:100px;height:100px}.council-president img{width:120px;height:120px}}
+@media(max-width:360px){.council-members-grid{grid-template-columns:1fr}}
+
+/* Parish Council reports: season-aware, bilingual, responsive */
+.council-reports{padding:clamp(1rem,3vw,2.2rem) 0;margin-top:2rem;color:var(--season-ink,var(--deep))}
+.council-reports-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.council-reports-kicker,.council-report-tag{font-weight:750;letter-spacing:.07em;font-size:.78rem;color:var(--season-ink,var(--deep))}
+.council-reports h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.3rem 0;line-height:1.25;color:var(--season-ink,var(--deep))}
+.council-reports-all,.council-report-card a{color:var(--season-ink,var(--deep));font-weight:700;text-decoration:none}
+.council-reports-all:hover,.council-report-card a:hover{text-decoration:underline}
+.council-reports-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.council-report-card{background:var(--season-paper,#fffefa);border:1px solid var(--season-line,#dedbd3);border-radius:15px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.council-report-card h3{font-size:1.25rem;line-height:1.4;margin:.1rem 0;color:var(--season-ink,var(--deep))}
+.council-report-card p{line-height:1.7;margin:.2rem 0 1rem;color:#34443d}
+.council-report-card .council-report-tag{margin:0;color:var(--season-ink,var(--deep))}
+.council-report-card>a,.council-report-unavailable{margin-top:auto;padding-top:.65rem}
+.council-report-unavailable{font-size:.9rem;color:#626d65;font-style:italic}
+.council-report-bulletin{background:var(--season-panel,#f0f5ee)}
+@media(max-width:900px){.council-reports-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.council-reports-grid{grid-template-columns:1fr}.council-reports-heading{align-items:start;flex-direction:column}}
+
+/* Finance Committee: season-aware, solemn, responsive */
+.finance-content{color:#263b32}
+.finance-content h2,.finance-content h3{color:var(--season-ink,var(--deep))}
+.finance-intro{text-align:center;max-width:850px;margin:2rem auto 3rem;line-height:1.85}
+.finance-intro h3,.finance-kicker{font-size:.85rem;letter-spacing:.08em;font-weight:750;color:var(--season-ink,var(--deep))}
+.finance-mission{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.65fr);gap:2rem;margin:2rem 0 3rem}
+.finance-mission-intro h2{font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.3;margin:.5rem 0}
+.finance-mission-intro p{line-height:1.75}
+.finance-steps{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.finance-steps li{display:flex;gap:1.15rem;align-items:flex-start;background:var(--season-panel,#f5f3ee);border-radius:14px;padding:1.25rem}
+.finance-step-number{display:grid;place-items:center;background:var(--deep);color:#fff;border-radius:50%;width:36px;height:36px;flex-shrink:0;font-weight:700}
+.finance-steps h3{font-size:1.1rem;margin:0 0 .35rem}
+.finance-steps p{line-height:1.65;margin:0}
+.finance-members{background:var(--season-panel,#f7f5f0);border-radius:14px;padding:2.5rem 1rem;margin:2rem 0;text-align:center}
+.finance-members h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:0 0 1.8rem}
+.finance-chair{display:flex;justify-content:center;margin-bottom:1.5rem}
+.finance-member-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+.finance-member{margin:0;min-width:0}
+.finance-member img{display:block;width:112px;height:112px;object-fit:cover;border-radius:50%;margin:0 auto .7rem;background:#eee}
+.finance-member figcaption{display:grid;gap:.2rem;font-size:.9rem;line-height:1.45}
+.finance-member figcaption strong{color:var(--season-ink,var(--deep))}
+.finance-member figcaption span{font-size:.77rem;text-transform:uppercase;letter-spacing:.035em}
+.finance-reports{padding:1.5rem 0 2rem}
+.finance-reports h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:.4rem 0 1.2rem}
+.finance-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.finance-report-grid article{border:1px solid var(--season-line,#dedbd3);background:var(--season-paper,#fff);border-radius:12px;padding:1.3rem;display:flex;flex-direction:column;gap:.55rem}
+.finance-report-grid .finance-report-soft{background:var(--season-panel,#f3f7f1)}
+.finance-report-grid article h3{font-size:1.18rem;margin:0}
+.finance-report-grid article p{margin:0;line-height:1.7}
+.finance-report-label{font-size:.8rem;font-weight:750;letter-spacing:.05em}
+.finance-unavailable{font-size:.88rem;color:#68736b;font-style:italic;margin-top:auto;padding-top:.7rem}
+@media(max-width:850px){.finance-mission{grid-template-columns:1fr}.finance-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.finance-report-grid{grid-template-columns:1fr}.finance-member img{width:94px;height:94px}}

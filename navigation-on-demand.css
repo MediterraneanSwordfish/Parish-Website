@@ -1,0 +1,31 @@
+/* Normal navigation in document flow. Only offer the floating shortcut after scrolling past it. */
+.floating-nav-toggle{display:none;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:1202;align-items:center;gap:7px;padding:11px 15px;border:2px solid #e4c77c;border-radius:999px;background:#17462f;color:white;font:700 clamp(12px,3vw,14px)/1.2 inherit;box-shadow:0 6px 22px #0005;cursor:pointer}
+.floating-nav-toggle.is-visible{display:inline-flex!important}
+.floating-nav-toggle:focus-visible{outline:3px solid #d8a83b;outline-offset:3px}
+.nav-dismiss-layer[hidden]{display:none!important}
+.nav-dismiss-layer:not([hidden]){display:block;position:fixed;inset:0;z-index:1198;background:#0008}
+/* When opened by the floating button, show the SAME real navigation as an accessible drawer. */
+.navwrap.nav-drawer-open{display:block!important;position:fixed!important;z-index:1200!important;top:12px!important;right:12px!important;left:12px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:540px!important;margin-left:auto!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:14px;box-shadow:0 12px 38px #0006}
+.navwrap.nav-drawer-open .nav{display:block!important;max-width:none!important;padding:10px 12px 20px!important}
+.navwrap.nav-drawer-open .navgroup{width:100%!important;display:block!important;border-bottom:1px solid #ffffff35}
+.navwrap.nav-drawer-open .navgroup>summary{white-space:normal!important;min-height:44px!important;font-size:clamp(13px,3.5vw,16px)!important}
+.navwrap.nav-drawer-open .navgroup[open]>.submenu{position:static!important;max-width:none!important;width:100%!important;min-width:0!important;max-height:none!important;box-shadow:none!important}
+body.nav-menu-open{overflow:hidden}
+@media(max-width:760px){
+  /* On mobile, the original navigation remains at its normal location until scrolled away. */
+  .navwrap:not(.nav-drawer-open){display:block!important;position:relative!important}
+  .navwrap:not(.nav-drawer-open) .nav{display:block!important}
+  .navwrap:not(.nav-drawer-open) .navgroup{width:100%}
+  .navwrap:not(.nav-drawer-open) .navgroup>summary{white-space:normal}
+  .navwrap:not(.nav-drawer-open) .navgroup[open]>.submenu{position:static;max-width:none;width:100%;box-shadow:none}
+}
+/* Mobile: use the top Category control, not the full navigation strip. */
+@media(max-width:760px){
+  #mobileToggle{display:inline-flex!important;align-items:center;gap:6px}
+  .navwrap:not(.nav-drawer-open){display:none!important}
+  .navwrap.nav-drawer-open{display:block!important}
+}
+/* The top category button is available on mobile; the floating shortcut appears only after it leaves view. */
+/* Movable floating category shortcut: finger/mouse dragging, with safe viewport bounds. */
+.floating-nav-toggle{touch-action:none;user-select:none;-webkit-user-select:none;max-width:calc(100vw - 16px)}
+.floating-nav-toggle.is-dragging{cursor:grabbing!important;transition:none!important}

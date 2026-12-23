@@ -1,0 +1,14 @@
+GIỌNG ĐỌC NEURAL TTS + TÔ SÁNG THEO CÂU
+
+1. Deploy toàn bộ thư mục lên Netlify (cần Netlify Functions).
+2. Tạo Azure AI Speech resource trong Microsoft Azure.
+3. Netlify > Site configuration > Environment variables:
+   AZURE_SPEECH_KEY = khóa Speech của Azure
+   AZURE_SPEECH_REGION = region của Speech resource (ví dụ eastus)
+4. Deploy lại để Netlify Function nhận biến môi trường.
+5. Giọng mặc định: vi-VN-HoaiMyNeural (tiếng Việt), en-US-JennyNeural (English).
+6. Nếu chưa cấu hình hoặc API lỗi, trình duyệt tự chuyển về Web Speech API.
+7. Neural TTS cần internet và có thể phát sinh chi phí Azure. Không đặt khóa trong app.js hoặc HTML.
+8. Giọng được tổng hợp theo từng câu; trang tô sáng đúng câu đang phát, không tô từng từ.
+9. Cần kiểm thử thực tế trên Chrome, Edge, Android, iOS trước khi triển khai chính thức.
+10. Endpoint công khai có nguy cơ bị lạm dụng làm tăng chi phí. Trước production, thêm rate limiting / abuse protection qua Netlify hoặc edge gateway.

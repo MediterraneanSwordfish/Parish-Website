@@ -1,0 +1,1 @@
+Council portraits were cropped from the screenshot provided by the user. They are low-resolution reference crops. Replace images/ban-thuong-vu/*.png with original authorized portrait photographs for a production site. Names and roles were transcribed from the screenshot; verify against parish records.

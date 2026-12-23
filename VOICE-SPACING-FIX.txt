@@ -1,0 +1,1 @@
+Sửa chữ tiếng Việt bị tách như "đế n" / "đe n": không còn dùng splitText() hoặc chèn span vào giữa chữ. Dùng CSS Highlight API + DOM Range; trình duyệt cũ dùng viền đoạn dự phòng. Giữ nguyên Neural TTS.

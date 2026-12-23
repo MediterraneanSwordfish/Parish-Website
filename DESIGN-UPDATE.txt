@@ -1,0 +1,1 @@
+Website: Dong bo font Segoe UI / Arial / Noto Sans tren toan bo trang. Menu desktop >=1280px; menu Danh muc tren man hinh nho hon. Giu anh goc, logo, Voice, song ngu va 24 muc noi dung. Khong thay doi backend.

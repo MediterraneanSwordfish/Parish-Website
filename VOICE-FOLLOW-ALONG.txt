@@ -1,0 +1,1 @@
+Chức năng: khi đọc, tự cuộn đến đoạn văn và tô sáng đoạn đang đọc. Dừng hoặc chuyển trang sẽ bỏ tô sáng. Độ chính xác theo đoạn, không theo từng từ. Trình duyệt cần hỗ trợ Web Speech API và giọng đọc phù hợp.

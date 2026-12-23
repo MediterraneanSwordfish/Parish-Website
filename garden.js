@@ -1,0 +1,1 @@
+document.querySelector('#garden .garden-start')?.addEventListener('click',()=>{const target=document.getElementById('garden-topics');target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});

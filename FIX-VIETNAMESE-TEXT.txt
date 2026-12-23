@@ -1,0 +1,1 @@
+Sửa hiển thị chữ “đến”: chữ trong HTML là Unicode đúng; không tô sáng một phần ký tự của tiêu đề Hero. Khi đọc tiêu đề, viền sáng toàn tiêu đề thay vì tô từng câu, tránh lỗi tách dấu/chữ trên Chromium. Các đoạn nội dung khác vẫn tô sáng từng câu. Thử trên trình duyệt thực tế và Ctrl+Shift+R sau cập nhật.
