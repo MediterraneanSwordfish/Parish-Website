@@ -1,0 +1,18 @@
+begin;
+create table public.cms_roles (user_id uuid primary key references auth.users on delete cascade, role text not null check(role in ('admin','editor')));
+alter table public.cms_roles enable row level security;
+create policy own_role on public.cms_roles for select to authenticated using(user_id=auth.uid());
+create function public.cms_role() returns text language sql stable security definer set search_path='' as $$ select role from public.cms_roles where user_id=auth.uid() $$;
+revoke all on function public.cms_role() from public; grant execute on function public.cms_role() to authenticated;
+create table public.cms_content (id uuid primary key default gen_random_uuid(), kind text not null check(kind in ('announcement','event','featured')), title_vi text not null, title_en text not null default '', body_vi text not null default '', body_en text not null default '', image text not null default '', event_date date, publish_at timestamptz not null default now(), expires_at timestamptz, status text not null default 'draft' check(status in ('draft','review','published','archived')), created_by uuid default auth.uid(), created_at timestamptz not null default now(), check(kind <> 'event' or event_date is not null), check(expires_at is null or expires_at > publish_at));
+alter table public.cms_content enable row level security;
+create policy public_read on public.cms_content for select to anon, authenticated using(status='published' and publish_at<=now() and (expires_at is null or expires_at>now()));
+create policy staff_read on public.cms_content for select to authenticated using(public.cms_role()='admin' or (public.cms_role()='editor' and created_by=auth.uid()));
+create policy admin_write on public.cms_content for all to authenticated using(public.cms_role()='admin') with check(public.cms_role()='admin');
+create policy editor_insert on public.cms_content for insert to authenticated with check(public.cms_role()='editor' and created_by=auth.uid() and status in ('draft','review'));
+create policy editor_update on public.cms_content for update to authenticated using(public.cms_role()='editor' and created_by=auth.uid() and status in ('draft','review')) with check(public.cms_role()='editor' and created_by=auth.uid() and status in ('draft','review'));
+grant select on public.cms_content to anon; grant select,insert,update,delete on public.cms_content to authenticated; grant select on public.cms_roles to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('parish-media','parish-media',true,5242880,array['image/jpeg','image/png','image/webp']);
+create policy cms_media_upload on storage.objects for insert to authenticated with check(bucket_id='parish-media' and public.cms_role()='admin');
+create policy cms_media_list on storage.objects for select to authenticated using(bucket_id='parish-media' and public.cms_role()='admin');
+commit;

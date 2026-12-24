@@ -1,0 +1,65 @@
+name: Parish staging release and backup
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: parish-staging
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+      BACKUP_DIR: ${{ runner.temp }}/parish-backup
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      PGSSLMODE: require
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 tests/check.py
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Validate database and create encrypted backup
+        run: |
+          test -n "$BACKUP_PASSPHRASE"
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f scripts/verify.sql
+          bash scripts/release.sh
+          tar -C "$BACKUP_DIR" -czf - parish.dump contents.txt SHA256SUMS | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 --output "$RUNNER_TEMP/parish-backup.tar.gz.gpg" 3<<<"$BACKUP_PASSPHRASE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parish-backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/parish-backup.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
+      - name: Apply V3 migration
+        if: github.event_name != 'schedule'
+        run: |
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/004_v3.sql
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f scripts/verify.sql
+      - name: Deploy staging
+        if: github.event_name != 'schedule'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.STAGING_NETLIFY_SITE_ID }}
+          PUBLIC_URL: ${{ vars.STAGING_PUBLIC_URL }}
+        run: |
+          test -n "$NETLIFY_AUTH_TOKEN" && test -n "$NETLIFY_SITE_ID" && test -n "$PUBLIC_URL"
+          node scripts/package-site.cjs "$RUNNER_TEMP/parish-site"
+          npx --yes netlify-cli@23 deploy --prod --dir "$RUNNER_TEMP/parish-site" --functions netlify/functions --site "$NETLIFY_SITE_ID" --json
+          curl --fail --retry 5 --retry-delay 5 "$PUBLIC_URL/cms/" -o "$RUNNER_TEMP/cms.html"
+          grep -q 'Parish Content Management' "$RUNNER_TEMP/cms.html"
+          curl --fail --retry 5 "$PUBLIC_URL/release.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{if(JSON.parse(s).commit!==process.env.GITHUB_SHA)process.exit(1)})'
+      - name: Remove plaintext backup
+        if: always()
+        run: rm -rf "$BACKUP_DIR"
